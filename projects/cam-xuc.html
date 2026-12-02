@@ -192,44 +192,53 @@ flowchart TD
         <div class="section-label">Đánh giá</div>
         <h2 class="section-title">So Sánh <span class="highlight">Mô Hình</span></h2>
       </div>
+      <p class="section-subtitle">
+        Đánh giá trên 6.119 mẫu test (tách từ 31.460 bình luận TMĐT tiếng Việt — Kaggle Vietnamese Sentiment Analyst) với 3 lớp mất cân bằng mạnh: Tích cực 63,9% (20.093) · Tiêu cực 21,2% (6.669) · Trung tính 14,9% (4.698).
+      </p>
       
-      <div class="glass-card" style="margin-bottom: 40px;">
+      <div class="glass-card" style="margin-bottom: 24px;">
         <table class="comparison-table">
           <thead>
             <tr>
               <th>Mô hình</th>
-              <th>Độ chính xác (Accuracy)</th>
-              <th>Tốc độ</th>
+              <th>Accuracy (3 lớp)</th>
+              <th>Chi tiết F1 theo lớp</th>
               <th>Ứng dụng phù hợp</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="color: var(--accent-primary-light); font-weight: 600;">PhoBERT</td>
+              <td style="color: var(--accent-primary-light); font-weight: 600;">PhoBERT (Class-Weighted)</td>
               <td class="highlight-cell">78.51%</td>
-              <td>Chậm (Cần tính toán lớn)</td>
-              <td>Phân tích đơn lẻ cần độ chính xác cao</td>
+              <td>POS: 0.89 · NEG: 0.76 · NEU: 0.44</td>
+              <td>Phân tích sâu ngữ cảnh tiếng Việt, phủ định &amp; teencode</td>
             </tr>
             <tr>
               <td style="color: var(--accent-primary-light); font-weight: 600;">Naive Bayes</td>
               <td class="highlight-cell">76.12%</td>
-              <td>Nhanh</td>
-              <td>Xử lý file dữ liệu lớn (Batch Analysis)</td>
+              <td>POS: 0.88 · NEG: 0.68 · NEU: 0.27</td>
+              <td>Xử lý file dữ liệu lớn tốc độ cao (Batch Analysis)</td>
             </tr>
             <tr>
               <td>SVM Linear</td>
               <td>75.16%</td>
-              <td>Trung bình</td>
-              <td>Mô hình dự phòng</td>
+              <td>Baseline tuyến tính trên TF-IDF</td>
+              <td>Mô hình đối chiếu</td>
             </tr>
             <tr>
               <td>Logistic Regression</td>
               <td>72.86%</td>
-              <td>Nhanh</td>
+              <td>POS: 0.85 · NEG: 0.67 · NEU: 0.37</td>
               <td>Baseline so sánh</td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 40px; padding: 24px 28px;">
+        <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8;">
+          💡 <strong style="color: var(--accent-primary-light);">Bối cảnh con số 78,51%:</strong> Khác với bài toán nhị phân 2 lớp (thường đạt &gt;88%), bài toán <strong>3 lớp trên bình luận TMĐT thực tế</strong> bị kéo giảm bởi lớp <em>Trung tính</em> (chỉ chiếm 14,9%, nhiều bình luận 3 sao vừa khen vừa chê hoặc viết không dấu/teencode gây nhiễu nhãn). Việc áp dụng <code>Class Weights (NEG=1.56, NEU=2.25, POS=0.52)</code> khi fine-tune <code>vinai/phobert-base-v2</code> giúp giữ F1 lớp Tích cực ở mức <strong>0,89</strong>, nâng F1 lớp Tiêu cực từ 0,68 lên <strong>0,76</strong> và tăng gấp đôi Recall lớp Trung tính (từ 0,22 ở Naive Bayes lên <strong>0,52</strong>).
+        </p>
       </div>
 
       <div class="feature-grid">
@@ -268,7 +277,7 @@ flowchart TD
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
-      <p>Thiết kế &amp; phát triển bởi <span class="gradient-text">Phan Trần Hữu Duy</span> © 2025</p>
+      <p>Thiết kế &amp; phát triển bởi <span class="gradient-text">Phan Trần Hữu Duy</span> © 2026</p>
     </div>
   </footer>
 

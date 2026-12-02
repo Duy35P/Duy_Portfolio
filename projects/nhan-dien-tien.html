@@ -143,7 +143,7 @@
       </h1>
 
       <p class="project-hero-desc">
-        Ứng dụng web AI phát hiện và nhận diện tiền polymer Việt Nam từ ảnh tải lên. Sử dụng pipeline hai giai đoạn: YOLO để phát hiện vật thể (định vị tờ tiền) và EfficientNet-B0 kết hợp CBAM attention để phân loại, sau đó áp dụng weighted fusion để tổng hợp dự đoán.
+        Ứng dụng web AI phát hiện và nhận diện 9 mệnh giá tiền polymer Việt Nam trên tập dữ liệu 7.714 ảnh (14.655 vùng tiền crop). Pipeline hai giai đoạn kết hợp YOLOv8s (mAP@50 đạt 99,02%) và EfficientNet-B0 + CBAM attention (Test Accuracy đạt 98,72%), tổng hợp dự đoán bằng cơ chế weighted fusion.
       </p>
 
       <div class="project-hero-meta">
@@ -151,13 +151,13 @@
           👤 <span>Solo Developer</span>
         </div>
         <div class="meta-item">
-          🏷️ <span>Computer Vision</span>
+          📊 <span>7.714 ảnh · 14.655 crops</span>
+        </div>
+        <div class="meta-item">
+          🎯 <span>99,02% mAP@50 · 98,72% Acc</span>
         </div>
         <div class="meta-item">
           💵 <span>9 mệnh giá VND</span>
-        </div>
-        <div class="meta-item">
-          🧠 <span>Two-Stage AI Pipeline</span>
         </div>
       </div>
 
@@ -475,19 +475,19 @@ flowchart TD
               <td>Ngôn ngữ lập trình chính cho toàn bộ dự án</td>
             </tr>
             <tr>
-              <td>YOLOv8</td>
+              <td>YOLOv8s</td>
               <td>Object Detection</td>
-              <td>Phát hiện và định vị tiền trong ảnh (conf=0.3, iou=0.45)</td>
+              <td>Phát hiện và định vị tờ tiền (mAP@50 = 99,02%, conf=0.3, iou=0.45)</td>
             </tr>
             <tr>
               <td>EfficientNet-B0</td>
               <td>Image Classification</td>
-              <td>Backbone phân loại mệnh giá với kiến trúc nhẹ và hiệu quả</td>
+              <td>Backbone phân loại 9 mệnh giá đạt 98,72% Test Accuracy</td>
             </tr>
             <tr>
               <td>CBAM</td>
               <td>Attention Module</td>
-              <td>Channel &amp; Spatial Attention tăng cường đặc trưng</td>
+              <td>Channel &amp; Spatial Attention tăng cường đặc trưng mệnh giá</td>
             </tr>
             <tr>
               <td>PyTorch</td>
@@ -497,25 +497,80 @@ flowchart TD
             <tr>
               <td>OpenCV</td>
               <td>Image Processing</td>
-              <td>Xử lý ảnh, crop vùng detection, annotation</td>
+              <td>Xử lý ảnh, crop vùng detection, vẽ bounding box &amp; tổng tiền</td>
             </tr>
             <tr>
-              <td>Flask</td>
-              <td>Web Backend</td>
-              <td>Framework web phục vụ API inference</td>
+              <td>Streamlit</td>
+              <td>Cloud Web Demo</td>
+              <td>Giao diện web tương tác triển khai trực tuyến trên Streamlit Cloud</td>
             </tr>
             <tr>
-              <td>Gradio</td>
-              <td>Demo UI</td>
-              <td>Giao diện demo nhanh cho mô hình AI</td>
+              <td>Flask &amp; Gradio</td>
+              <td>Local API / Demo</td>
+              <td>Phiên bản REST API và giao diện thử nghiệm nhanh cục bộ</td>
             </tr>
             <tr>
-              <td>Jupyter Notebook</td>
+              <td>Jupyter / Kaggle</td>
               <td>Experimentation</td>
-              <td>Phân tích dữ liệu, training và đánh giá mô hình</td>
+              <td>Tiền xử lý 7.714 ảnh, huấn luyện trên GPU và đánh giá thực nghiệm</td>
             </tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIMENTAL RESULTS & REAL DEMO ===== -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Thực Nghiệm</div>
+        <h2 class="section-title">Kết Quả Đánh Giá &amp; <span class="highlight">Demo Thực Tế</span></h2>
+      </div>
+      <p class="section-subtitle">
+        Huấn luyện trên tập dữ liệu 7.714 ảnh (chia 70% Train · 15% Val · 15% Test) và 14.655 ảnh crop tờ tiền thuộc 9 mệnh giá polymer.
+      </p>
+
+      <div class="glass-card" style="margin-bottom: 32px;">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Giai đoạn / Mô hình</th>
+              <th>Tập đánh giá</th>
+              <th>Chỉ số chính</th>
+              <th>Chi tiết hiệu năng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color: var(--accent-primary-light); font-weight: 600;">YOLOv8s (Detection)</td>
+              <td>1.157 ảnh (2.741 tờ tiền)</td>
+              <td class="highlight-cell">99,02% mAP@50</td>
+              <td>mAP@50-95: 92,37% · Precision: 98,47% · Recall: 97,95% (~9,2 ms/ảnh)</td>
+            </tr>
+            <tr>
+              <td style="color: var(--accent-primary-light); font-weight: 600;">EfficientNet-B0 + CBAM</td>
+              <td>1.169 vùng tiền Test</td>
+              <td class="highlight-cell">98,72% Accuracy</td>
+              <td>Val Accuracy: 98,74% · Macro F1: 0,98 đồng đều trên cả 9 mệnh giá</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 24px;">
+        <div class="glass-card" style="padding: 20px;">
+          <img src="../assets/demo_currency_1m.jpg" alt="Kết quả nhận diện 2 tờ 500k thực tế" style="width: 100%; border-radius: 10px; margin-bottom: 12px;">
+          <p style="font-size: 0.88rem; color: var(--text-secondary); text-align: center;">Nhận diện tiền cầm tay bị nhăn/che khuất một phần và tự động cộng tổng 1.000.000 VND</p>
+        </div>
+        <div class="glass-card" style="padding: 20px;">
+          <img src="../assets/demo_currency_6bills.jpg" alt="Kết quả nhận diện nhiều mệnh giá cùng lúc" style="width: 100%; border-radius: 10px; margin-bottom: 12px;">
+          <p style="font-size: 0.88rem; color: var(--text-secondary); text-align: center;">Phát hiện đồng thời nhiều mệnh giá trong một khung hình và tính tổng 880.000 VND</p>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding: 24px;">
+        <img src="../assets/currency_class_report.png" alt="Classification Report EfficientNet-B0 CBAM" style="width: 100%; max-width: 780px; margin: 0 auto; border-radius: 10px; background: #fff; padding: 8px;">
       </div>
     </div>
   </section>
@@ -658,7 +713,7 @@ flowchart LR
       <p>
         Thiết kế &amp; phát triển bởi
         <span class="gradient-text">Phan Trần Hữu Duy</span>
-        © 2025
+        © 2026
       </p>
     </div>
   </footer>
